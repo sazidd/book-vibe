@@ -2,9 +2,15 @@ import BookCard from '../shared/BookCard';
 import { IBook } from '@/type/books.type';
 
 const getBooks = async () => {
-    const response = await fetch('http://localhost:3000/booksData.json');
-    const data = await response.json();
-    return data;
+    try {
+
+        const response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_BASE_URL}/booksData.json`);
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error("Error fetching books data:", error);
+        return [];
+    }
 };
 
 const Books = async () => {
@@ -30,7 +36,7 @@ const Books = async () => {
             {/* Books Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
-                {booksData.slice(0,6).map((book: IBook, ind: number) => {
+                {booksData.slice(0, 6).map((book: IBook, ind: number) => {
                     return <BookCard key={ind} book={book} />;
                 })}
 
